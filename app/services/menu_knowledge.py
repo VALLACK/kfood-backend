@@ -88,10 +88,24 @@ def match_menu(menu_name: str) -> tuple[str, dict] | None:
     return key, db[key]
 
 
+# 이름만 비슷한 다른 요리로 연결되는 메뉴 — 연결하지 않고 AI·팀 입력 재료를 쓴다.
+# - '마제소바'는 밀면 비빔면인데 '소바' 별칭으로 '냉모밀'에 연결돼 메밀이 확정으로 나왔다
+# - '사리'(당면·우동·라면·떡 추가)는 공공데이터 '고사리국'에 연결됐다
+NO_LINK_CONTAINS = ("마제소바", "마제멘")
+NO_LINK_EXACT = ("사리",)
+
+
+def _no_link(menu_name: str) -> bool:
+    n = normalize(menu_name)
+    return n in NO_LINK_EXACT or any(k in n for k in NO_LINK_CONTAINS)
+
+
 def build_known_ingredients(menu_name: str) -> dict | None:
     """1순위 메뉴젠(공공데이터) → 2순위 자체 메뉴 DB(menu_items/menu_base.json)."""
     from app.services.menuzen_knowledge import build_from_menuzen
 
+    if _no_link(menu_name):
+        return None
     found = build_from_menuzen(menu_name)
     if found:
         return found
