@@ -517,6 +517,7 @@
         "name": "소라",
         "name_translated": "Sea Snail",
         "tags": [
+         "shellfish",
          "mollusk"
         ],
         "certainty": "confirmed",
@@ -2735,6 +2736,16 @@
         ],
         "certainty": "confirmed",
         "ratio_percent": null
+       },
+       {
+        "name": "튀김옷(밀가루·빵가루·달걀)",
+        "name_translated": "batter (wheat flour, breadcrumbs, egg)",
+        "tags": [
+         "wheat",
+         "egg"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -2830,6 +2841,26 @@
         ],
         "certainty": "possible",
         "ratio_percent": 20.0
+       },
+       {
+        "name": "튀김옷(밀가루·빵가루·달걀)",
+        "name_translated": "batter (wheat flour, breadcrumbs, egg)",
+        "tags": [
+         "wheat",
+         "egg"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "돈카츠 소스",
+        "name_translated": "katsu sauce",
+        "tags": [
+         "soy",
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -3216,6 +3247,15 @@
         "tags": [],
         "certainty": "possible",
         "ratio_percent": 5.0
+       },
+       {
+        "name": "게",
+        "name_translated": "crab",
+        "tags": [
+         "crab"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -3259,11 +3299,37 @@
      "note": "당면/우동/라면/떡",
      "ai": {
       "menu": "사리",
-      "menu_translated": "Noodle Mix in Bracken Fern Soup",
+      "menu_translated": "Add-on (glass noodles / udon / ramen / rice cake)",
       "ingredients": [
        {
-        "name": "당면/우동/라면/떡",
-        "name_translated": "Noodles (glass noodles, udon, ramen, rice cake)",
+        "name": "당면",
+        "name_translated": "glass noodles",
+        "tags": [],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "우동·라면 면",
+        "name_translated": "udon / ramen noodles",
+        "tags": [
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "라면 스프",
+        "name_translated": "ramen seasoning",
+        "tags": [
+         "soy",
+         "beef"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "떡",
+        "name_translated": "rice cake",
         "tags": [],
         "certainty": "possible",
         "ratio_percent": null
@@ -3541,6 +3607,36 @@
         ],
         "certainty": "possible",
         "ratio_percent": 50.0
+       },
+       {
+        "name": "곱창",
+        "name_translated": "beef or pork intestines",
+        "tags": [
+         "beef",
+         "pork",
+         "other_meat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "새우",
+        "name_translated": "shrimp",
+        "tags": [
+         "shrimp"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "양념(간장·고추장)",
+        "name_translated": "seasoning (soy sauce, gochujang)",
+        "tags": [
+         "soy",
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -3557,8 +3653,10 @@
       "ingredients": [
        {
         "name": "곱창",
-        "name_translated": "intestines",
+        "name_translated": "beef or pork intestines",
         "tags": [
+         "beef",
+         "pork",
          "other_meat"
         ],
         "certainty": "possible",
@@ -3572,6 +3670,16 @@
         ],
         "certainty": "confirmed",
         "ratio_percent": 40.0
+       },
+       {
+        "name": "양념(간장·고추장)",
+        "name_translated": "seasoning (soy sauce, gochujang)",
+        "tags": [
+         "soy",
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -3588,12 +3696,24 @@
       "ingredients": [
        {
         "name": "곱창",
-        "name_translated": "intestines",
+        "name_translated": "beef or pork intestines",
         "tags": [
+         "beef",
+         "pork",
          "other_meat"
         ],
         "certainty": "possible",
         "ratio_percent": 100.0
+       },
+       {
+        "name": "양념(간장·고추장)",
+        "name_translated": "seasoning (soy sauce, gochujang)",
+        "tags": [
+         "soy",
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -7023,6 +7143,25 @@
         ],
         "certainty": "possible",
         "ratio_percent": null
+       },
+       {
+        "name": "튀김옷·춘권피",
+        "name_translated": "batter / spring roll wrapper",
+        "tags": [
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "매콤소스",
+        "name_translated": "spicy dipping sauce",
+        "tags": [
+         "soy",
+         "wheat"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
        }
       ]
      }
@@ -8353,6 +8492,25 @@
         "name_translated": "chili oil",
         "tags": [],
         "certainty": "confirmed",
+        "ratio_percent": null
+       },
+       {
+        "name": "튀김옷 달걀물",
+        "name_translated": "egg wash in batter",
+        "tags": [
+         "egg"
+        ],
+        "certainty": "possible",
+        "ratio_percent": null
+       },
+       {
+        "name": "슈프림 소스(마요·치즈)",
+        "name_translated": "supreme sauce (mayo, cheese)",
+        "tags": [
+         "egg",
+         "milk"
+        ],
+        "certainty": "possible",
         "ratio_percent": null
        }
       ]
