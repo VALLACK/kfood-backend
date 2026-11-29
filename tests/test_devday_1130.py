@@ -86,7 +86,7 @@ def test_seafood_mix_not_safe_for_crab(allergy):
 # ── 3. '가능성' 규칙 ──────────────────────────────────────────
 
 POSSIBLE_CASES = [
-    ("명란카츠", ["wheat", "egg"]), ("치즈피자", ["wheat"]), ("미트볼스파게티", ["pork"]),
+    ("명란카츠", ["wheat", "egg"]), ("치즈피자", ["wheat", "milk", "pork", "beef", "shrimp"]), ("로제떡볶이", ["milk"]), ("미트볼스파게티", ["pork"]),
     ("소곱창", ["beef", "pork"]), ("수백당곱새", ["beef", "pork"]), ("낙곱새", ["beef", "pork"]),
     ("내장탕", ["beef", "pork"]), ("카레라이스", ["wheat", "milk"]), ("마라탕", ["peanut", "sesame", "soy"]),
     ("라면", ["wheat", "beef", "soy"]), ("떡만둣국", ["wheat", "pork", "beef", "egg"]),
@@ -100,6 +100,22 @@ def test_name_marks_possible(menu, tags):
     got = _tags(menu)
     for t in tags:
         assert got.get(t) in ("possible", "confirmed"), (menu, t, got)
+
+
+@pytest.mark.parametrize("menu,profile", [
+    ("피자", {"religious_diet": "halal"}), ("콤비네이션피자", {"allergies": ["돼지고기"]}),
+    ("피자", {"religious_diet": "hindu"}), ("콤비네이션피자", {"allergies": ["새우"]}),
+    ("불고기피자", {"religious_diet": "hindu"}), ("로제떡볶이", {"allergies": ["우유"]}),
+])
+def test_pizza_and_rose_not_safe(menu, profile):
+    # #21 리뷰: 토핑(페퍼로니·햄·불고기·새우), 로제 크림소스
+    assert _level(menu, **profile) != "SAFE"
+
+
+def test_moum_pork_menus_do_not_ask_crab():
+    # '모듬'은 해물 모듬 말고도 '모둠국밥'·'모둠수육'(돼지)에 쓰여서 게·낙지류까지 넓히지 않는다
+    tags = _tags("모둠국밥")
+    assert "crab" not in tags and "mollusk" not in tags
 
 
 def test_fish_offal_soup_is_not_meat():
